@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>404 — Ege Kamber Amet</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .error-page {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+    }
+    .error-code {
+      font-family: var(--font-display);
+      font-size: 6rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, var(--accent), var(--accent-light));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1;
+      margin-bottom: 16px;
+    }
+    .error-title {
+      font-size: 1.5rem;
+      margin-bottom: 12px;
+    }
+    .error-desc {
+      color: var(--text-muted);
+      margin-bottom: 32px;
+      max-width: 400px;
+    }
+  </style>
+</head>
+<body>
+  <div class="error-page">
+    <div>
+      <p class="error-code">404</p>
+      <h1 class="error-title">Sayfa bulunamadı</h1>
+      <p class="error-desc">Aradığınız sayfa mevcut değil veya taşınmış olabilir.</p>
+      <a href="./" class="btn btn-primary">Ana Sayfaya Dön</a>
+    </div>
+  </div>
+</body>
+</html>
