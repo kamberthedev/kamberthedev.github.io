@@ -1,10 +1,13 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="el">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>404 — Ege Kamber Amet</title>
+  <title>404 — Εγγε Καμπερ Αμετ</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700&family=Sora:wght@400;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <style>
     .error-page {
@@ -17,34 +20,108 @@
     }
     .error-code {
       font-family: var(--font-display);
-      font-size: 6rem;
+      font-size: clamp(5rem, 18vw, 8rem);
       font-weight: 700;
-      background: linear-gradient(135deg, var(--accent), var(--accent-light));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
+      color: var(--sea);
       line-height: 1;
-      margin-bottom: 16px;
+      margin-bottom: 12px;
+      letter-spacing: -0.04em;
     }
     .error-title {
-      font-size: 1.5rem;
+      font-family: var(--font-display);
+      font-size: 1.6rem;
       margin-bottom: 12px;
+      color: var(--ink);
     }
     .error-desc {
-      color: var(--text-muted);
+      color: var(--muted);
       margin-bottom: 32px;
-      max-width: 400px;
+      max-width: 360px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .error-actions {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .error-lang {
+      margin-top: 28px;
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+    }
+    .error-lang button {
+      font-family: var(--font-sans);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      padding: 8px 12px;
+      border: 1px solid var(--line);
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      border-radius: 4px;
+    }
+    .error-lang button.active {
+      background: var(--ink);
+      color: var(--white);
+      border-color: var(--ink);
     }
   </style>
 </head>
 <body>
+  <div class="page-bg" aria-hidden="true"></div>
   <div class="error-page">
     <div>
       <p class="error-code">404</p>
-      <h1 class="error-title">Sayfa bulunamadı</h1>
-      <p class="error-desc">Aradığınız sayfa mevcut değil veya taşınmış olabilir.</p>
-      <a href="./" class="btn btn-primary">Ana Sayfaya Dön</a>
+      <h1 class="error-title" id="error-title">Η σελίδα δεν βρέθηκε</h1>
+      <p class="error-desc" id="error-desc">Η σελίδα που ζητήσατε δεν υπάρχει ή έχει μετακινηθεί.</p>
+      <div class="error-actions">
+        <a href="./" class="btn btn-primary" id="error-home">Επιστροφή στην αρχική</a>
+      </div>
+      <div class="error-lang" role="group" aria-label="Language">
+        <button type="button" class="active" data-lang="el">ΕΛ</button>
+        <button type="button" data-lang="en">EN</button>
+      </div>
     </div>
   </div>
+  <script>
+    const copy = {
+      el: {
+        title: 'Η σελίδα δεν βρέθηκε',
+        desc: 'Η σελίδα που ζητήσατε δεν υπάρχει ή έχει μετακινηθεί.',
+        home: 'Επιστροφή στην αρχική',
+        docTitle: '404 — Εγγε Καμπερ Αμετ'
+      },
+      en: {
+        title: 'Page not found',
+        desc: 'The page you requested does not exist or may have moved.',
+        home: 'Back to home',
+        docTitle: '404 — Enge Kamper Amet'
+      }
+    };
+
+    function apply(lang) {
+      const t = copy[lang] || copy.el;
+      document.documentElement.lang = lang;
+      document.getElementById('error-title').textContent = t.title;
+      document.getElementById('error-desc').textContent = t.desc;
+      document.getElementById('error-home').textContent = t.home;
+      document.title = t.docTitle;
+      document.querySelectorAll('.error-lang button').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.lang === lang);
+      });
+      localStorage.setItem('lang', lang);
+    }
+
+    const saved = localStorage.getItem('lang');
+    apply(saved === 'en' ? 'en' : 'el');
+
+    document.querySelectorAll('.error-lang button').forEach(btn => {
+      btn.addEventListener('click', () => apply(btn.dataset.lang));
+    });
+  </script>
 </body>
 </html>
